@@ -13,57 +13,81 @@
 
 <body>
 
+   
+<!-- BACKGROUND VIDEO -->
 
-
-    
-<video class="bg-video" id="myVideo" autoplay muted playsinline>
+<video class="bg-video" id="myVideo" muted playsinline preload="auto">
     <source src="./images/video.mp4" type="video/mp4">
 </video>
 
 <button id="soundBtn" onclick="enableSound()">
-    🔊 Enable Sound
+    🔊 Enable Video
 </button>
 
 <script>
     const video = document.getElementById("myVideo");
+    const soundBtn = document.getElementById("soundBtn");
 
+    // Automatically start muted video after 1 second
+    window.addEventListener("load", function () {
+        setTimeout(function () {
+            video.currentTime = 0;
+            video.muted = true;
+
+            video.play().catch(function (error) {
+                console.log(error);
+            });
+        }, 1000);
+    });
+
+    // Restart video with sound whenever button is clicked
     function enableSound() {
+        video.pause();
+        video.currentTime = 0;
         video.muted = false;
         video.volume = 1;
-        video.play();
 
-        document.getElementById("soundBtn").style.display = "none";
+        video.play().catch(function (error) {
+            console.log(error);
+        });
     }
 
-    // Pause video after it finishes once
-    video.addEventListener("ended", function() {
+    // Stop after one complete playback
+    video.addEventListener("ended", function () {
         video.pause();
+    });
+
+    // Hide Enable Video button when scrolling down
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 100) {
+            soundBtn.style.display = "none";
+        } else {
+            soundBtn.style.display = "block";
+        }
     });
 </script>
 
 
+    <!-- NAVIGATION -->
 
     <header>
 
         <nav>
 
-            
-
             <ul>
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
+                <li><a href="#toolkit">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-
-            
 
         </nav>
 
     </header>
 
-    
+
+    <!-- HOME SECTION -->
 
     <main id="home">
 
@@ -75,9 +99,9 @@
 
             <p>
                 𝕯𝖔𝖓'𝖙 𝖈𝖔𝖒𝖕𝖊𝖙𝖊 𝖙𝖔 𝖇𝖊 𝖇𝖊𝖙𝖙𝖊𝖗 𝖙𝖍𝖆𝖓 𝖞𝖊𝖘𝖙𝖊𝖗𝖉𝖆𝖞,
-𝕮𝖔𝖒𝖕𝖊𝖙𝖊 𝖙𝖔 𝖇𝖊𝖈𝖔𝖒𝖊 𝖜𝖍𝖆𝖙 𝖞𝖔𝖚 𝖔𝖓𝖈𝖊 𝖎𝖒𝖆𝖌𝖎𝖓𝖊𝖉.
-𝕶𝖊𝖊𝖕 𝖖𝖚𝖊𝖘𝖙𝖎𝖔𝖓𝖎𝖓𝖌, 𝖐𝖊𝖊𝖕 𝖊𝖝𝖕𝖑𝖔𝖗𝖎𝖓𝖌,
-𝕭𝖊𝖈𝖆𝖚𝖘𝖊 𝖙𝖍𝖊 𝖌𝖗𝖊𝖆𝖙𝖊𝖘𝖙 𝖑𝖎𝖒𝖎𝖙𝖘 𝖊𝖝𝖎𝖘𝖙 𝖔𝖓𝖑𝖞 𝖎𝖓 𝖙𝖍𝖊 𝖒𝖎𝖓𝖉.
+                𝕮𝖔𝖒𝖕𝖊𝖙𝖊 𝖙𝖔 𝖇𝖊𝖈𝖔𝖒𝖊 𝖜𝖍𝖆𝖙 𝖞𝖔𝖚 𝖔𝖓𝖈𝖊 𝖎𝖒𝖆𝖌𝖎𝖓𝖊𝖉.
+                𝕶𝖊𝖊𝖕 𝖖𝖚𝖊𝖘𝖙𝖎𝖔𝖓𝖎𝖓𝖌, 𝖐𝖊𝖊𝖕 𝖊𝖝𝖕𝖑𝖔𝖗𝖎𝖓𝖌,
+                𝕭𝖊𝖈𝖆𝖚𝖘𝖊 𝖙𝖍𝖊 𝖌𝖗𝖊𝖆𝖙𝖊𝖘𝖙 𝖑𝖎𝖒𝖎𝖙𝖘 𝖊𝖝𝖎𝖘𝖙 𝖔𝖓𝖑𝖞 𝖎𝖓 𝖙𝖍𝖊 𝖒𝖎𝖓𝖉.
             </p>
 
             <div class="buttons">
@@ -86,9 +110,9 @@
                     View My Work
                 </a>
 
-                <a href="#contact" class="contact-btn">
-                    Contact Me
-                </a>
+                <a href="./Om_Pawar_Resume.pdf" class="contact-btn" target="_blank">
+                        Resume
+                    </a>
 
             </div>
 
@@ -97,22 +121,17 @@
     </main>
 
 
-   
+    <!-- ABOUT SECTION -->
 
     <section class="about" id="about">
 
         <div class="about-container">
-
-            <!-- LEFT IMAGE -->
 
             <div class="about-image">
 
                 <img src="./images/om.jpeg" alt="Om Pawar">
 
             </div>
-
-
-            <!-- RIGHT CONTENT -->
 
             <div class="about-content">
 
@@ -148,9 +167,6 @@
                     while building real-world projects.
                 </p>
 
-
-                <!-- PERSONAL DETAILS -->
-
                 <div class="about-details">
 
                     <div>
@@ -165,7 +181,7 @@
 
                     <div>
                         <h4>College</h4>
-                        <p>MET BKC, Nashik</p>
+                        <p>MET Bhujbal Knowledge City, Nashik</p>
                     </div>
 
                     <div>
@@ -174,9 +190,6 @@
                     </div>
 
                 </div>
-
-
-                <!-- ABOUT BUTTON -->
 
                 <a href="#projects" class="about-btn">
                     Explore My Work →
@@ -188,519 +201,514 @@
 
     </section>
 
-<!-- Projects Section -->
 
-<!-- PROJECTS SECTION -->
-<section class="projects" id="projects">
+    <!-- PROJECTS SECTION -->
 
-    <div class="projects-heading">
-        <span>MY CREATIVE WORK</span>
-        <h2>Featured <b>Projects</b></h2>
-        <p>Explore some of the things I've designed and developed.</p>
-    </div>
+    <section class="projects" id="projects">
 
-    <div class="project-gallery">
-
-        <!-- Project 1 -->
-        <div class="project-box">
-            <img src="./images/ocean.webp" alt="TRINETRA ">
-
-            <div class="project-overlay">
-                
-                <h3>TRINETRA</h3>
-                <p>
-                    An interactive 3D ocean visualization platform
-                    to explore ocean data.
-                </p>
-                <a href="https://ocean-vista-ten.vercel.app/">Explore Project ↗</a>
-            </div>
+        <div class="projects-heading">
+            <span>MY CREATIVE WORK</span>
+            <h2>Featured <b>Projects</b></h2>
+            <p>Explore some of the things I've designed and developed.</p>
         </div>
 
-        <!-- Project 2 -->
-        <div class="project-box">
-            <img src="./images/analytics.webp" alt="Analytics Dashboard">
+        <div class="project-gallery">
 
-            <div class="project-overlay">
-               
-                <h3>Customer Analytics</h3>
-                <p>
-                    Transforming customer data into meaningful
-                    insights using analytics and dashboards.
-                </p>
-                <a href="https://github.com/Om-Pawar1912/Customer_behavior_Analysis">Explore Project ↗</a>
+            <!-- Project 1 -->
+
+            <div class="project-box">
+                <img src="./images/ocean.webp" alt="TRINETRA">
+
+                <div class="project-overlay">
+                    
+                    <h3>TRINETRA</h3>
+                    <p>
+                        An interactive 3D ocean visualization platform
+                        to explore ocean data.
+                    </p>
+                    <a href="https://ocean-vista-ten.vercel.app/">Explore Project ↗</a>
+                </div>
             </div>
+
+            <!-- Project 2 -->
+
+            <div class="project-box">
+                <img src="./images/analytics.webp" alt="Analytics Dashboard">
+
+                <div class="project-overlay">
+                    
+                    <h3>Customer Analytics</h3>
+                    <p>
+                        Transforming customer data into meaningful
+                        insights using analytics and dashboards.
+                    </p>
+                    <a href="https://github.com/Om-Pawar1912/Customer_behavior_Analysis">Explore Project ↗</a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+
+            <div class="project-box">
+                <img src="./images/VASUDHA.png" alt="VASUDHA">
+
+                <div class="project-overlay">
+                  
+                    <h3>VASUDHA</h3>
+                    <p>
+                        Empowering smarter watershed development through
+                        GIS mapping, spatial analytics and water resource intelligence.
+                    </p>
+                    <a href="https://vasudha-in70.onrender.com/">Explore Project ↗</a>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+
+            <div class="project-box">
+                <img src="./images/AASHRAY.webp" alt="AASHRAY">
+
+                <div class="project-overlay">
+                    <span>04 / SOCIAL IMPACT</span>
+                    <h3>AASHRAY</h3>
+                    <p>
+                        Connecting people in need with trusted volunteers and NGOs
+                        for healthcare assistance, elder care and community support.
+                    </p>
+                    <a href="https://aashray-1.onrender.com/">Explore Project ↗</a>
+                </div>
+            </div>
+
         </div>
 
-        <!-- Project 3 -->
-        <div class="project-box">
-            <img src="./images/VASUDHA.png" alt="VASUDHA">
+    </section>
 
-            <div class="project-overlay">
-                
-                <h3>VASUDHA</h3>
-                <p>
-                    Empowering smarter watershed development through
-    GIS mapping, spatial analytics and water resource intelligence.
-                </p>
-                <a href="https://vasudha-in70.onrender.com/">Explore Project ↗</a>
-            </div>
+
+    <!-- TECHNICAL TOOLKIT SECTION -->
+
+    <section class="toolkit" id="toolkit">
+
+        <div class="toolkit-heading">
+            <span class="section-tag">WHAT I WORK WITH</span>
+            <h2>Technical <span>Toolkit</span></h2>
+            <p>Technologies and tools I use to learn, build and create.</p>
         </div>
 
-        <!-- Project 4 -->
-        <div class="project-box">
-            <img src="./images/AASHRAY.webp" alt="AASHRAY">
+        <div class="toolkit-container">
 
-            <div class="project-overlay">
-            
-                <h3>AASHRAY</h3>
-                <p>
-                     Connecting people in need with trusted volunteers and NGOs
-    for healthcare assistance, elder care and community support.
-                </p>
-                <a href="https://aashray-1.onrender.com/">Explore Project ↗</a>
-            </div>
-        </div>
+            <!-- Programming Languages -->
 
-    </div>
-
-</section>
-
-
-
-
-
-<!-- Technical Toolkit Section -->
-<section class="toolkit" id="toolkit">
-
-    <div class="toolkit-heading">
-        <span class="section-tag">WHAT I WORK WITH</span>
-        <h2>Technical <span>Toolkit</span></h2>
-        <p>Technologies and tools I use to learn, build and create.</p>
-    </div>
-
-    <div class="toolkit-container">
-
-        <!-- Programming Languages -->
-        <div class="toolkit-card">
-            <div class="toolkit-icon">01</div>
-            <h3>Programming Languages</h3>
-            <div class="toolkit-items">
-                <span>Python</span>
-                <span>Java</span>
-                <span>JavaScript</span>
-                <span>SQL</span>
-            </div>
-        </div>
-
-        <!-- AI and Machine Learning -->
-        <div class="toolkit-card">
-            <div class="toolkit-icon">02</div>
-            <h3>AI & Machine Learning</h3>
-            <div class="toolkit-items">
-                <span>Scikit-learn</span>
-                <span>TensorFlow</span>
-                <span>PyTorch</span>
-                <span>Generative AI</span>
-            </div>
-        </div>
-
-        <!-- Data Analytics -->
-        <div class="toolkit-card">
-            <div class="toolkit-icon">03</div>
-            <h3>Data Analytics</h3>
-            <div class="toolkit-items">
-                <span>NumPy</span>
-                <span>Pandas</span>
-                <span>Matplotlib</span>
-                <span>Seaborn</span>
-                <span>Power BI</span>
-            </div>
-        </div>
-
-        <!-- Web Development -->
-        <div class="toolkit-card">
-            <div class="toolkit-icon">04</div>
-            <h3>Web Development</h3>
-            <div class="toolkit-items">
-                <span>HTML5</span>
-                <span>CSS3</span>
-                <span>React.js</span>
-                <span>Tailwind CSS</span>
-                <span>FastAPI</span>
-            </div>
-        </div>
-
-        <!-- Database -->
-        <div class="toolkit-card">
-            <div class="toolkit-icon">05</div>
-            <h3>Database</h3>
-            <div class="toolkit-items">
-                <span>MySQL</span>
-                <span>PostgreSQL</span>
-            </div>
-        </div>
-
-        <!-- Developer Tools -->
-        <div class="toolkit-card">
-            <div class="toolkit-icon">06</div>
-            <h3>Developer Tools</h3>
-            <div class="toolkit-items">
-                <span>Git</span>
-                <span>GitHub</span>
-                <span>VS Code</span>
-                <span>Jupyter Notebook</span>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-
-
-
-<!-- EXPERIENCE & LEADERSHIP SECTION -->
-<section class="experience" id="experience">
-
-    <div class="experience-heading">
-        <span class="section-tag">MY JOURNEY</span>
-        <h2>Experience & <span>Leadership</span></h2>
-        <p>My professional experience, teamwork and contributions.</p>
-    </div>
-
-    <div class="experience-container">
-
-        <!-- AI Internship -->
-        <div class="experience-card">
-            <div class="experience-dot"></div>
-
-            <div class="experience-date">
-                MAY 2026 — JUNE 2026
-            </div>
-
-            <div class="experience-content">
-                <h3>Artificial Intelligence Intern</h3>
-                <h4>Internship Studio</h4>
-
-                <p>
-                    Worked on Artificial Intelligence and Machine Learning
-                    concepts while developing practical skills through
-                    Python-based assignments and mini-projects.
-                </p>
-
-                <ul>
-                    <li>Explored Python and Machine Learning fundamentals.</li>
-                    <li>Practised data preprocessing and analysis.</li>
-                    <li>Worked on AI-related assignments and mini-projects.</li>
-                </ul>
-
-                <div class="experience-tags">
+            <div class="toolkit-card">
+                <div class="toolkit-icon">01</div>
+                <h3>Programming Languages</h3>
+                <div class="toolkit-items">
                     <span>Python</span>
-                    <span>Machine Learning</span>
-                    <span>AI</span>
+                    <span>Java</span>
+                    <span>JavaScript</span>
+                    <span>SQL</span>
                 </div>
             </div>
-        </div>
 
-        <!-- GDG Experience -->
-        <div class="experience-card">
-            <div class="experience-dot"></div>
+            <!-- AI and Machine Learning -->
 
-            <div class="experience-date">
-                2026 — PRESENT
-            </div>
-
-            <div class="experience-content">
-                <h3>Technical Team Member</h3>
-                <h4>Google Developer Groups on Campus — MET BKC</h4>
-
-                <p>
-                    Contributing to the technical community by participating
-                    in learning activities, collaborating with peers and
-                    exploring new technologies.
-                </p>
-
-                <ul>
-                    <li>Participate in technical learning and community activities.</li>
-                    <li>Explore AI, Machine Learning and Generative AI.</li>
-                    <li>Collaborate with team members on technical initiatives.</li>
-                </ul>
-
-                <div class="experience-tags">
-                    <span>AI & ML</span>
+            <div class="toolkit-card">
+                <div class="toolkit-icon">02</div>
+                <h3>AI & Machine Learning</h3>
+                <div class="toolkit-items">
+                    <span>Scikit-learn</span>
+                    <span>TensorFlow</span>
+                    <span>PyTorch</span>
                     <span>Generative AI</span>
-                    <span>Teamwork</span>
                 </div>
             </div>
-        </div>
 
-    </div>
+            <!-- Data Analytics -->
 
-    <!-- Leadership -->
-    <div class="leadership-heading">
-        <span class="section-tag">BEYOND TECHNICAL SKILLS</span>
-        <h2>Leadership & <span>Activities</span></h2>
-    </div>
-
-    <div class="leadership-container">
-
-        <div class="leadership-card">
-            <span class="leadership-number">01</span>
-            <h3>Team Leadership</h3>
-            <p>
-                Took responsibility as a team leader during hackathon
-                activities, coordinating tasks and collaborating with
-                teammates to work towards shared goals.
-            </p>
-        </div>
-
-        <div class="leadership-card">
-            <span class="leadership-number">02</span>
-            <h3>Team Collaboration</h3>
-            <p>
-                Worked with peers on technical ideas, problem-solving
-                activities and project development.
-            </p>
-        </div>
-
-        <div class="leadership-card">
-            <span class="leadership-number">03</span>
-            <h3>Continuous Learning</h3>
-            <p>
-                Actively explore emerging technologies and participate
-                in technical learning opportunities to improve my skills.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<section class="certificates" id="certificates">
-
-    <!-- Section Heading -->
-    <div class="certificate-heading">
-        <p>MY ACHIEVEMENTS</p>
-
-        <h2>Certificates & <span>Recognition</span></h2>
-
-        <h3>Learning Today, Growing Every Day.</h3>
-    </div>
-
-
-    <!-- Featured Certificates -->
-    <div class="featured-certificates">
-
-        <!-- Certificate 1 -->
-        <a href="./certificates/certificate1.jpg"
-           target="_blank" class="featured-card">
-
-            <img src="./certificates/certificate1.jpg"
-                 alt="Certificate 1">
-
-            <div class="cert-info">
-                <span>Mini Hackathon</span>
-              
-                <p>View Full Certificate ↗</p>
+            <div class="toolkit-card">
+                <div class="toolkit-icon">03</div>
+                <h3>Data Analytics</h3>
+                <div class="toolkit-items">
+                    <span>NumPy</span>
+                    <span>Pandas</span>
+                    <span>Matplotlib</span>
+                    <span>Seaborn</span>
+                    <span>Power BI</span>
+                </div>
             </div>
 
-        </a>
+            <!-- Web Development -->
 
-
-        <!-- Certificate 2 -->
-        <a href="./certificates/certificate2.jpg"
-           target="_blank" class="featured-card">
-
-            <img src="./certificates/certificate2.jpg"
-                 alt="Certificate 2">
-
-            <div class="cert-info">
-                <span>Insight 2026</span>
-               
-                <p>View Full Certificate ↗</p>
+            <div class="toolkit-card">
+                <div class="toolkit-icon">04</div>
+                <h3>Web Development</h3>
+                <div class="toolkit-items">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>React.js</span>
+                    <span>Tailwind CSS</span>
+                    <span>FastAPI</span>
+                </div>
             </div>
 
-        </a>
+            <!-- Database -->
 
-
-        <!-- Certificate 3 -->
-        <a href="./certificates/certificate3.jpg"
-           target="_blank" class="featured-card">
-
-            <img src="./certificates/certificate3.jpg"
-                 alt="Certificate 3">
-
-            <div class="cert-info">
-                <span>Kumbhmela Hackathon</span>
-                
-                <p>View Full Certificate ↗</p>
+            <div class="toolkit-card">
+                <div class="toolkit-icon">05</div>
+                <h3>Database</h3>
+                <div class="toolkit-items">
+                    <span>MySQL</span>
+                    <span>PostgreSQL</span>
+                </div>
             </div>
 
-        </a>
+            <!-- Developer Tools -->
 
-    </div>
-
-
-    <!-- View All Certificates -->
-    <details class="certificate-details">
-
-        <summary class="view-certificates-btn">
-            View All Certificates ↓
-        </summary>
-
-
-        <!-- Remaining 12 Certificates -->
-        <div class="certificate-gallery">
-
-            <a href="./certificates/certificate4.jpg"
-               target="_blank" class="certificate-card">
-
-                <img src="./certificates/certificate4.jpg"
-                     alt="Certificate 4">
-
-                <span></span>
-            </a>
-
-
-            <a href="./certificates/certificate5.jpg"
-               target="_blank" class="certificate-card">
-
-                <img src="./certificates/certificate5.jpg"
-                     alt="Certificate 5">
-
-                <span>Python</span>
-            </a>
-
-            <a href="./certificates/certificate6.png"
-               target="_blank" class="certificate-card">
-
-                <img src="./certificates/certificate6.png"
-                     alt="Certificate 5">
-
-                
-            </a>
-
-            <a href="./certificates/certificate7.png"
-               target="_blank" class="certificate-card">
-
-                <img src="./certificates/certificate7.png"
-                     alt="Certificate 5">
-
-               
-            </a>
-            <a href="./certificates/certificate8.png"
-               target="_blank" class="certificate-card">
-
-                <img src="./certificates/certificate8.png"
-                     alt="Certificate 5">
-
-                
-            </a>
-            <a href="./certificates/certificate9.png"
-               target="_blank" class="certificate-card">
-
-                <img src="./certificates/certificate9.png"
-                     alt="Certificate 5">
-
-                
-            </a>
-            <a href="./certificates/certificate10.png"
-               target="_blank" class="certificate-card">
-
-                <img src="./certificates/certificate10.png"
-                     alt="Certificate 5">
-
-                
-            </a>
-
-
-
-            
+            <div class="toolkit-card">
+                <div class="toolkit-icon">06</div>
+                <h3>Developer Tools</h3>
+                <div class="toolkit-items">
+                    <span>Git</span>
+                    <span>GitHub</span>
+                    <span>VS Code</span>
+                    <span>Jupyter Notebook</span>
+                </div>
+            </div>
 
         </div>
 
-    </details>
-
-</section>
+    </section>
 
 
+    <!-- EXPERIENCE & LEADERSHIP SECTION -->
 
+    <section class="experience" id="experience">
 
+        <div class="experience-heading">
+            <span class="section-tag">MY JOURNEY</span>
+            <h2>Experience & <span>Leadership</span></h2>
+            <p>My professional experience, teamwork and contributions.</p>
+        </div>
 
+        <div class="experience-container">
 
+            <!-- AI Internship -->
 
+            <div class="experience-card">
+                <div class="experience-dot"></div>
 
+                <div class="experience-date">
+                    MAY 2026 — JUNE 2026
+                </div>
 
-<!-- PERSONAL CONTACT FOOTER -->
-<footer class="personal-footer" id="contact">
+                <div class="experience-content">
+                    <h3>Artificial Intelligence Intern</h3>
+                    <h4>Internship Studio</h4>
 
-    <div class="contact-heading">
-        <span>LET'S CONNECT</span>
-        <h2>Get In <span>Touch.</span></h2>
-        <p>Feel free to contact me for opportunities, collaboration or discussions.</p>
-    </div>
+                    <p>
+                        Worked on Artificial Intelligence and Machine Learning
+                        concepts while developing practical skills through
+                        Python-based assignments and mini-projects.
+                    </p>
 
-    <div class="contact-info">
+                    <ul>
+                        <li>Explored Python and Machine Learning fundamentals.</li>
+                        <li>Practised data preprocessing and analysis.</li>
+                        <li>Worked on AI-related assignments and mini-projects.</li>
+                    </ul>
 
-        <a href="tel:+91-8087831856" class="contact-item">
-            <div class="contact-icon">☎</div>
-            <div>
-                <h3>Mobile</h3>
-                <p>+91 8087831856</p>
+                    <div class="experience-tags">
+                        <span>Python</span>
+                        <span>Machine Learning</span>
+                        <span>AI</span>
+                    </div>
+                </div>
             </div>
-        </a>
 
-        <a href="mailto:ompawar9168@gmail.com" class="contact-item">
-            <div class="contact-icon">✉</div>
-            <div>
-                <h3>Email</h3>
-                <p>ompawar9168@gmail.com</p>
+            <!-- GDG Experience -->
+
+            <div class="experience-card">
+                <div class="experience-dot"></div>
+
+                <div class="experience-date">
+                    2026 — PRESENT
+                </div>
+
+                <div class="experience-content">
+                    <h3>Technical Team Member</h3>
+                    <h4>Google Developer Groups on Campus — MET BKC</h4>
+
+                    <p>
+                        Contributing to the technical community by participating
+                        in learning activities, collaborating with peers and
+                        exploring new technologies.
+                    </p>
+
+                    <ul>
+                        <li>Participate in technical learning and community activities.</li>
+                        <li>Explore AI, Machine Learning and Generative AI.</li>
+                        <li>Collaborate with team members on technical initiatives.</li>
+                    </ul>
+
+                    <div class="experience-tags">
+                        <span>AI & ML</span>
+                        <span>Generative AI</span>
+                        <span>Teamwork</span>
+                    </div>
+                </div>
             </div>
-        </a>
 
-        <a href="https://www.linkedin.com/in/om-pawar-87b2b5366/"
-           target="_blank" rel="noopener noreferrer" class="contact-item">
-            <div class="contact-icon">in</div>
-            <div>
-                <h3>LinkedIn</h3>
-                <p>Connect with me</p>
+        </div>
+
+        <!-- Leadership -->
+
+        <div class="leadership-heading">
+            <span class="section-tag">BEYOND TECHNICAL SKILLS</span>
+            <h2>Leadership & <span>Activities</span></h2>
+        </div>
+
+        <div class="leadership-container">
+
+            <div class="leadership-card">
+                <span class="leadership-number">01</span>
+                <h3>Team Leadership</h3>
+                <p>
+                    Took responsibility as a team leader during hackathon
+                    activities, coordinating tasks and collaborating with
+                    teammates to work towards shared goals.
+                </p>
             </div>
-        </a>
 
-        <a href="https://github.com/Om-Pawar1912"
-           target="_blank" rel="noopener noreferrer" class="contact-item">
-            <div class="contact-icon">⌘</div>
-            <div>
-                <h3>GitHub</h3>
-                <p>Explore my projects</p>
+            <div class="leadership-card">
+                <span class="leadership-number">02</span>
+                <h3>Team Collaboration</h3>
+                <p>
+                    Worked with peers on technical ideas, problem-solving
+                    activities and project development.
+                </p>
             </div>
-        </a>
 
-    </div>
+            <div class="leadership-card">
+                <span class="leadership-number">03</span>
+                <h3>Continuous Learning</h3>
+                <p>
+                    Actively explore emerging technologies and participate
+                    in technical learning opportunities to improve my skills.
+                </p>
+            </div>
 
-    <div class="personal-footer-bottom">
-        <p>Designed & Developed by <span>Om Pawar</span></p>
-        <p>© 2026 All Rights Reserved.</p>
-    </div>
+        </div>
 
-</footer>
+    </section>
 
 
+    <!-- CERTIFICATES SECTION -->
+
+    <section class="certificates" id="certificates">
+
+        <div class="certificate-heading">
+            <p>MY ACHIEVEMENTS</p>
+
+            <h2>Certificates & <span>Recognition</span></h2>
+
+            <h3>Learning Today, Growing Every Day.</h3>
+        </div>
+
+        <!-- Featured Certificates -->
+
+        <div class="featured-certificates">
+
+            <!-- Certificate 1 -->
+
+            <a href="./certificates/certificate1.jpg"
+               target="_blank" class="featured-card">
+
+                <img src="./certificates/certificate1.jpg"
+                     alt="Certificate 1">
+
+                <div class="cert-info">
+                    <span>Mini Hackathon</span>
+                    <h3>Certificate 01</h3>
+                    <p>View Full Certificate ↗</p>
+                </div>
+
+            </a>
+
+            <!-- Certificate 2 -->
+
+            <a href="./certificates/certificate2.jpg"
+               target="_blank" class="featured-card">
+
+                <img src="./certificates/certificate2.jpg"
+                     alt="Certificate 2">
+
+                <div class="cert-info">
+                    <span>Insight 2026</span>
+                    <h3>Certificate 02</h3>
+                    <p>View Full Certificate ↗</p>
+                </div>
+
+            </a>
+
+            <!-- Certificate 3 -->
+
+            <a href="./certificates/certificate3.jpg"
+               target="_blank" class="featured-card">
+
+                <img src="./certificates/certificate3.jpg"
+                     alt="Certificate 3">
+
+                <div class="cert-info">
+                    <span>Kumbhmela Hackathon</span>
+                    <h3>Certificate 03</h3>
+                    <p>View Full Certificate ↗</p>
+                </div>
+
+            </a>
+
+        </div>
+
+        <!-- View All Certificates -->
+
+        <details class="certificate-details">
+
+            <summary class="view-certificates-btn">
+                View All Certificates ↓
+            </summary>
+
+            <!-- Remaining Certificates -->
+
+            <div class="certificate-gallery">
+
+                <a href="./certificates/certificate4.jpg"
+                   target="_blank" class="certificate-card">
+
+                    <img src="./certificates/certificate4.jpg"
+                         alt="Certificate 4">
+
+                    
+                </a>
+
+                <a href="./certificates/certificate5.jpg"
+                   target="_blank" class="certificate-card">
+
+                    <img src="./certificates/certificate5.jpg"
+                         alt="Certificate 5">
+
+                   
+                </a>
+
+                <a href="./certificates/certificate6.png"
+                   target="_blank" class="certificate-card">
+
+                    <img src="./certificates/certificate6.png"
+                         alt="Certificate 6">
+
+                   
+                </a>
+
+                <a href="./certificates/certificate7.png"
+                   target="_blank" class="certificate-card">
+
+                    <img src="./certificates/certificate7.png"
+                         alt="Certificate 7">
+
+                    
+                </a>
+
+                <a href="./certificates/certificate8.png"
+                   target="_blank" class="certificate-card">
+
+                    <img src="./certificates/certificate8.png"
+                         alt="Certificate 8">
+
+                  
+                </a>
+
+                <a href="./certificates/certificate9.png"
+                   target="_blank" class="certificate-card">
+
+                    <img src="./certificates/certificate9.png"
+                         alt="Certificate 9">
+
+                    
+                </a>
+
+                <a href="./certificates/certificate10.png"
+                   target="_blank" class="certificate-card">
+
+                    <img src="./certificates/certificate10.png"
+                         alt="Certificate 10">
+
+                    
+                </a>
+
+            </div>
+
+        </details>
+
+    </section>
 
 
+    <!-- PERSONAL CONTACT FOOTER -->
+
+    <footer class="personal-footer" id="contact">
+
+        <div class="contact-heading">
+            <span>LET'S CONNECT</span>
+            <h2>Get In <span>Touch.</span></h2>
+            <p>Feel free to contact me for opportunities, collaboration or discussions.</p>
+        </div>
+
+        <div class="contact-info">
+
+            <a href="tel:+91-8087831856" class="contact-item">
+                <div class="contact-icon">☎</div>
+                <div>
+                    <h3>Mobile</h3>
+                    <p>+91 8087831856</p>
+                </div>
+            </a>
+
+            <a href="mailto:ompawar9168@gmail.com" class="contact-item">
+                <div class="contact-icon">✉</div>
+                <div>
+                    <h3>Email</h3>
+                    <p>ompawar9168@gmail.com</p>
+                </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/om-pawar-87b2b5366/"
+               target="_blank" rel="noopener noreferrer" class="contact-item">
+
+                <div class="contact-icon">in</div>
+                <div>
+                    <h3>LinkedIn</h3>
+                    <p>Connect with me</p>
+                </div>
+            </a>
+
+            <a href="https://github.com/Om-Pawar1912"
+               target="_blank" rel="noopener noreferrer" class="contact-item">
+
+                <div class="contact-icon">⌘</div>
+
+                <div>
+                    <h3>GitHub</h3>
+                    <p>Explore my projects</p>
+                </div>
+
+            </a>
+
+        </div>
+
+        <div class="personal-footer-bottom">
+
+            <p>Designed & Developed by <span>Om Pawar</span></p>
+
+            <p>© 2026 All Rights Reserved.</p>
+
+        </div>
+
+    </footer>
 
 </body>
 
