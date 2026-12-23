@@ -1834,3 +1834,31 @@ main {
     }
 
 }
+
+
+.contact-btn {
+    border: 2px solid red;
+    color: white;
+    background: transparent;
+}
+
+.contact-btn:hover {
+    background-color: red;
+    color: white;
+    transition: 0.3s ease;
+}
+
+
+.contact-btn,
+.work-btn {
+    border: 2px solid red;
+    color: white;
+    background: transparent;
+    transition: 0.3s ease;
+}
+
+.contact-btn:hover,
+.work-btn:hover {
+    background-color: red;
+    color: white;
+}
