@@ -1862,3 +1862,62 @@ main {
     background-color: red;
     color: white;
 }
+
+
+.certificate-card {
+    position: relative;
+    display: block;
+    padding: 30px;
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 15px;
+    text-decoration: none;
+    color: white;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+
+.certificate-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+    margin: 50px auto;
+}
+
+.certificate-card {
+    width: 350px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background: #151515;
+    border: 1px solid #292929;
+    border-radius: 15px;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s ease;
+}
+
+.certificate-card:hover {
+    transform: translateY(-8px);
+    border-color: red;
+}
+
+.certificate-link {
+    margin-top: 20px;
+    color: red;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+@media (max-width: 1150px) {
+    .certificate-gallery {
+        flex-wrap: wrap;
+    }
+}
